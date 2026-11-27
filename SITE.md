@@ -4,6 +4,10 @@
 
 Midas is a fictional direct-to-consumer supplement brand, built as a portfolio concept from the design brief (`design/Design Brief.pdf`). The site's job is to turn a tired visitor into a Daily Pair subscriber. The second goal is a Starter Kit sale.
 
+## Links
+- **Live site:** https://midas-supplements.vercel.app (hosted on Vercel)
+- **Code:** https://github.com/richardzou0/midas-supplements (public)
+
 ## Brand Identity
 - **Personality:** a sharp colleague who has read the research. Warm, direct, a little wry, never preachy. Morning sun through an office window, not a beige spa.
 - **Colours** (set at the top of `app/globals.css`):
@@ -93,6 +97,7 @@ The designer's mockups sit in `design/` as `*.dc.html` files (kept out of the li
 - Checkout, the quiz email form and the Teams form are demos. They show a confirmation on screen but don't send anything. The real build connects them to Shopify and an email tool.
 
 ## Recent Changes
+- 2026-11-27: Put the code on GitHub and deployed the site to Vercel. Moved the design brief and mockups into `design/` so they aren't on the live site.
 - 2026-11-27: QA pass. Fixed a crash on the homepage for visitors with "reduce motion" turned on. Centred the navigation links on the page.
 - 2026-11-27: Lined up every section on every page (and the footer) with the left and right edges of the navigation bar. The gold capsule in the scroll story now looks like a translucent amber softgel, matching the Starter Kit photo.
 - 2026-11-27: The splash now spreads wide and fades like water, and its spray no longer rejoins the capsules.
