@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero scene 2 — The drop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8F6417}a:hover{color:#1F1A17}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; font-family: Inter, sans-serif; color: #1F1A17; background: radial-gradient(ellipse 45% 70% at 72% 40%, rgba(246,212,138,0.6), rgba(246,212,138,0) 70%), #FAF5EC">
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.07"><filter id="g2"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#g2)"></rect></svg>
+<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 28px 56px">
+<p style="margin: 0; font-family: Fraunces, serif; font-size: 26px">Midas</p>
+</div>
+<div style="position: absolute; left: 120px; top: 260px; width: 560px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 300; font-size: 76px; line-height: 1.02; letter-spacing: -0.01em">You spend your best hours indoors. So does your vitamin D.</h2>
+<p style="margin: 0; font-size: 19px; color: #5C534C; max-width: 30ch">Back-to-back meetings, little daylight from October to March.</p>
+</div>
+<svg aria-hidden="true" width="360" height="160" viewBox="0 0 360 160" style="position: absolute; left: 860px; top: -10px"><defs><radialGradient id="sunTop" cx="50%" cy="20%" r="80%"><stop offset="0" stop-color="#FBE7B2"></stop><stop offset="1" stop-color="#C8962E"></stop></radialGradient></defs><path d="M30 0 H330 C330 70 230 90 196 130 C188 140 172 140 164 130 C130 90 30 70 30 0Z" fill="url(#sunTop)"></path></svg>
+<div aria-hidden="true" style="position: absolute; left: 1028px; top: 200px; width: 3px; height: 120px; border-radius: 2px; background: linear-gradient(to bottom, rgba(200,150,46,0), rgba(200,150,46,0.55))"></div>
+<div aria-hidden="true" style="position: absolute; left: 1044px; top: 240px; width: 2px; height: 90px; border-radius: 2px; background: linear-gradient(to bottom, rgba(200,150,46,0), rgba(200,150,46,0.4))"></div>
+<div aria-hidden="true" style="position: absolute; left: 1012px; top: 250px; width: 2px; height: 70px; border-radius: 2px; background: linear-gradient(to bottom, rgba(200,150,46,0), rgba(200,150,46,0.35))"></div>
+<svg aria-hidden="true" width="200" height="280" viewBox="0 0 100 140" style="position: absolute; left: 930px; top: 330px; filter: drop-shadow(0 30px 40px rgba(143,100,23,0.35))"><defs><radialGradient id="dropG" cx="38%" cy="62%" r="70%"><stop offset="0" stop-color="#FCEBBE"></stop><stop offset="0.45" stop-color="#E2B44E"></stop><stop offset="1" stop-color="#A9781E"></stop></radialGradient></defs><path d="M50 4 C50 4 12 58 12 92 a38 38 0 0 0 76 0 C88 58 50 4 50 4Z" fill="url(#dropG)"></path><ellipse cx="36" cy="88" rx="7" ry="13" fill="#FFF6DD" opacity="0.7"></ellipse></svg>
+<div aria-hidden="true" style="position: absolute; right: 56px; top: 330px; display: flex; flex-direction: column; gap: 10px">
+<div style="width: 4px; height: 48px; border-radius: 2px; background: #C8962E"></div>
+<div style="width: 4px; height: 60px; border-radius: 2px; background: #C8962E"></div>
+<div style="width: 4px; height: 72px; border-radius: 2px; background: rgba(31,26,23,0.15)"></div>
+<div style="width: 4px; height: 60px; border-radius: 2px; background: rgba(31,26,23,0.15)"></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

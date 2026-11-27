@@ -1,0 +1,20 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-11-27T20:07:22Z"},"title":"Midas","launch":{"view":"canvas","page":"home"},
+"pages":[{"id":"home","name":"Home + hero"},{"id":"site","name":"Site pages"},{"id":"mobile","name":"Mobile"}],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":1440,"h":5200,"title":"Home","page":"home","expand":"fill"},
+"Hero-1-Sunrise.dc.html":{"x":1520,"y":0,"w":1440,"h":900,"title":"Scene 1 · Sunrise (0–20%)","page":"home"},
+"Hero-2-Drop.dc.html":{"x":3040,"y":0,"w":1440,"h":900,"title":"Scene 2 · The drop (20–45%)","page":"home"},
+"Hero-3-Inside.dc.html":{"x":4560,"y":0,"w":1440,"h":900,"title":"Scene 3 · What's inside (45–75%, pinned)","page":"home"},
+"Hero-4-Pair.dc.html":{"x":6080,"y":0,"w":1440,"h":900,"title":"Scene 4 · The Daily Pair (75–100%)","page":"home"},
+"Shop.dc.html":{"x":0,"y":0,"w":1440,"h":2000,"title":"Shop","page":"site","expand":"fill"},
+"Product.dc.html":{"x":1520,"y":0,"w":1440,"h":3000,"title":"Product page — The Daily Pair","page":"site","expand":"fill","is_interactive":true},
+"Quiz.dc.html":{"x":3040,"y":0,"w":1440,"h":1000,"title":"Quiz — Burnout or low iron?","page":"site","expand":"fill","is_interactive":true},
+"Inside.dc.html":{"x":4560,"y":0,"w":1440,"h":2800,"title":"What's inside","page":"site","expand":"fill"},
+"Teams.dc.html":{"x":6080,"y":0,"w":1440,"h":2400,"title":"Midas for Teams","page":"site","expand":"fill"},
+"FAQ.dc.html":{"x":7600,"y":0,"w":1440,"h":2000,"title":"FAQ","page":"site","expand":"fill","is_interactive":true},
+"Account.dc.html":{"x":9120,"y":0,"w":1440,"h":1100,"title":"Account — subscription","page":"site","expand":"fill","is_interactive":true},
+"Mobile-Home.dc.html":{"x":0,"y":0,"w":390,"h":7600,"title":"Home — mobile","page":"mobile"}
+},
+"order":["Main.dc.html","Hero-1-Sunrise.dc.html","Hero-2-Drop.dc.html","Hero-3-Inside.dc.html","Hero-4-Pair.dc.html","Shop.dc.html","Product.dc.html","Quiz.dc.html","Inside.dc.html","Teams.dc.html","FAQ.dc.html","Account.dc.html","Mobile-Home.dc.html"],
+"notes":{"herotitle":{"x":1520,"y":-320,"text":"Hero scroll story — one drop of sun becomes the Daily Pair","kind":"title1","maxW":5960,"page":"home"}},
+"designSystems":[]}

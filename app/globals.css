@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* Midas palette — from the design brief */
+:root {
+  --cream: #faf5ec;
+  --sand: #efe3cf;
+  --ink: #1f1a17;
+  --ink-soft: #5c524a;
+  --gold: #c8962e;
+  --gold-deep: #8f6417;
+  --dawn: #f6d48a;
+  --ember: #8a4b2a;
+  --line: rgba(31, 26, 23, 0.12);
+  /* Page edges: everything lines up with the navigation bar */
+  --gutter: clamp(20px, 4vw, 56px);
+  --site-max: 1600px;
+  --edge: max(var(--gutter), calc((100vw - var(--site-max)) / 2 + var(--gutter)));
+}
+
+/* Content width shared by the navbar, every section and the footer */
+@utility site-wrap {
+  width: 100%;
+  max-width: var(--site-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Just the side padding, for full-bleed bands whose inner content uses max-w-site */
+@utility gutter {
+  padding-inline: var(--gutter);
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-dawn: var(--dawn);
+  --color-ember: var(--ember);
+  --color-line: var(--line);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html {
+  background: var(--cream);
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+@media (min-width: 1024px) {
+  body {
+    font-size: 18px;
+  }
+}
+
+/* Fraunces with a softer, warmer cut for headlines */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  letter-spacing: -0.015em;
+}
+
+/* Light film grain over everything */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Scroll reveal (see components/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Quiz question change */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up {
+  animation: fadeUp 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s ease;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--dawn);
+  color: var(--ink);
+}
