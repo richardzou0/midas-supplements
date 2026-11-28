@@ -80,8 +80,6 @@ function HeroAnimated() {
       // The capsules stand upright, side by side
       const capA = { x: 255, y: 330, rotation: 90 };
       const capB = { x: 345, y: 330, rotation: 90 };
-      gsap.set(q("#lblA"), { attr: { x: capA.x, y: capA.y + 112 } });
-      gsap.set(q("#lblB"), { attr: { x: capB.x, y: capB.y + 112 } });
 
       // Starting state (matches the server-rendered first frame)
       gsap.set(q(".stage"), stage.s1);
@@ -227,6 +225,12 @@ function HeroAnimated() {
       // Keep highlights glued to their capsules
       tl.eventCallback("onUpdate", () => {
         gsap.set(q("#hlA"), { x: gsap.getProperty(q("#capA")[0], "x"), y: gsap.getProperty(q("#capA")[0], "y"), rotation: gsap.getProperty(q("#capA")[0], "rotation"), scale: gsap.getProperty(q("#capA")[0], "scale"), transformOrigin: "50% 220%" });
+        // AM / PM labels ride just under their capsules, so they always line up
+        (["A", "B"] as const).forEach((k) => {
+          const cap = q(`#cap${k}`)[0];
+          const sc = Number(gsap.getProperty(cap, "scale"));
+          gsap.set(q(`#lbl${k}`), { attr: { x: gsap.getProperty(cap, "x"), y: Number(gsap.getProperty(cap, "y")) + 82 * sc + 34 } });
+        });
         gsap.set(q("#coreA"), { x: gsap.getProperty(q("#capA")[0], "x"), y: gsap.getProperty(q("#capA")[0], "y"), rotation: gsap.getProperty(q("#capA")[0], "rotation"), scale: gsap.getProperty(q("#capA")[0], "scale"), transformOrigin: "50% 50%" });
         gsap.set(q("#capBGold"), { x: gsap.getProperty(q("#capB")[0], "x"), y: gsap.getProperty(q("#capB")[0], "y"), rotation: gsap.getProperty(q("#capB")[0], "rotation"), scale: gsap.getProperty(q("#capB")[0], "scale"), transformOrigin: "50% 50%" });
         gsap.set(q("#hlB"), { x: gsap.getProperty(q("#capB")[0], "x"), y: gsap.getProperty(q("#capB")[0], "y"), rotation: gsap.getProperty(q("#capB")[0], "rotation"), scale: gsap.getProperty(q("#capB")[0], "scale"), transformOrigin: "50% 220%" });
@@ -380,10 +384,10 @@ function HeroAnimated() {
               <path className="pill-line pill-line-2" d="M345 395 L395 448 L612 448" stroke="#8A4B2A" pathLength={1} strokeDasharray="1" />
             </g>
 
-            <text id="lblA" className="cap-label" textAnchor="middle" opacity="0" fill="#8F6417" style={{ fontFamily: "var(--font-body)", fontSize: 15, fontWeight: 600, letterSpacing: "0.1em" }}>
+            <text id="lblA" className="cap-label" textAnchor="middle" opacity="0" fill="#8F6417" style={{ fontFamily: "var(--font-body)", fontSize: 24, fontWeight: 600 }}>
               AM
             </text>
-            <text id="lblB" className="cap-label" textAnchor="middle" opacity="0" fill="#8A4B2A" style={{ fontFamily: "var(--font-body)", fontSize: 15, fontWeight: 600, letterSpacing: "0.1em" }}>
+            <text id="lblB" className="cap-label" textAnchor="middle" opacity="0" fill="#8A4B2A" style={{ fontFamily: "var(--font-body)", fontSize: 24, fontWeight: 600 }}>
               PM
             </text>
           </svg>
