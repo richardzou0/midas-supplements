@@ -3,11 +3,15 @@
 import Link from "next/link";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import gsap from "gsap";
+import { CSSPlugin } from "gsap/CSSPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Button, Eyebrow, Star } from "./ui";
 import { Reveal } from "./Reveal";
 
 gsap.registerPlugin(ScrollTrigger);
+// Changing an SVG's transform origin must never shift its position: otherwise production builds
+// place the sun, capsules and labels differently from the preview
+CSSPlugin.defaultSmoothOrigin = false;
 
 /*
   The homepage hero: a pinned scroll story in four scenes.
@@ -94,8 +98,9 @@ function HeroAnimated() {
       gsap.set(q(".pill-line"), { strokeDashoffset: 1, opacity: 0 });
       gsap.set(q(".pill-dot"), { opacity: 0 });
       gsap.set(q(".pilldesc"), { autoAlpha: 0, x: -12 });
-      gsap.set([q("#capA"), q("#capB")], { x: 300, y: 330, scale: 0, rotation: 0, transformOrigin: "50% 50%" });
+      gsap.set([q("#capA"), q("#capB"), q("#capBGold"), q("#coreA")], { x: 300, y: 330, scale: 0, rotation: 0, transformOrigin: "50% 50%" });
       gsap.set([q("#hlA"), q("#hlB")], { opacity: 0 });
+      gsap.set([q("#capA"), q("#capBGold"), q("#coreA")], { opacity: 1 });
       gsap.set(q("#capB"), { opacity: 0 });
       gsap.set(q(".copy:not(.copy-1)"), { autoAlpha: 0, y: 24 });
       gsap.set(q(".callout"), { autoAlpha: 0, y: 16 });
@@ -341,9 +346,9 @@ function HeroAnimated() {
 
             {/* The capsules (outside the liquid filter, so the gold one stays see-through) */}
             <g>
-              <rect id="capA" x="-82" y="-31" width="164" height="62" rx="31" fill="url(#goldCap)" transform="scale(0)" />
-              <rect id="capB" x="-82" y="-31" width="164" height="62" rx="31" fill="url(#copperCap)" transform="scale(0)" />
-              <rect id="capBGold" x="-82" y="-31" width="164" height="62" rx="31" fill="url(#goldCap)" transform="scale(0)" />
+              <rect id="capA" x="-82" y="-31" width="164" height="62" rx="31" fill="url(#goldCap)" opacity="0" />
+              <rect id="capB" x="-82" y="-31" width="164" height="62" rx="31" fill="url(#copperCap)" opacity="0" />
+              <rect id="capBGold" x="-82" y="-31" width="164" height="62" rx="31" fill="url(#goldCap)" opacity="0" />
             </g>
 
             {/* The splash: a fading sheet of gold, ripples and a fine spray, drawn outside the liquid filter so it disperses like water */}
@@ -365,7 +370,7 @@ function HeroAnimated() {
               <path d={DROP} fill="url(#glassGrad)" stroke="#fff" strokeOpacity="0.6" strokeWidth="1.2" />
               <path d="M-30,10 C-32,-8 -22,-26 -12,-38" stroke="#fff" strokeWidth="5" strokeLinecap="round" fill="none" opacity="0.8" />
             </g>
-            <rect id="coreA" x="-66" y="-15" width="132" height="30" rx="15" fill="url(#coreGrad)" transform="scale(0)" />
+            <rect id="coreA" x="-66" y="-15" width="132" height="30" rx="15" fill="url(#coreGrad)" opacity="0" />
             <rect id="hlA" x="-62" y="-22" width="124" height="7" rx="3.5" fill="#fff" opacity="0" fillOpacity="0.75" />
             <rect id="hlB" x="-62" y="-22" width="124" height="10" rx="5" fill="#fff" opacity="0" fillOpacity="0.3" />
 

@@ -97,6 +97,7 @@ The designer's mockups sit in `design/` as `*.dc.html` files (kept out of the li
 - Checkout, the quiz email form and the Teams form are demos. They show a confirmation on screen but don't send anything. The real build connects them to Shopify and an email tool.
 
 ## Recent Changes
+- 2026-11-27: Fixed the capsules landing off-centre from their AM/PM labels on the live site (the live build measured the capsules differently from the preview).
 - 2026-11-27: On phones, the AM and PM labels now travel with their capsules (always centred underneath) and are a little bigger.
 - 2026-11-27: Fixed the opening sun sitting almost entirely below the horizon on the live site (the live build placed it lower than the preview did).
 - 2026-11-27: Customer clip cards are shorter (4:5 instead of tall phone shape), and on phones the first card now lines up with the page edge.
