@@ -25,7 +25,7 @@ export function UgcClips() {
   }, []);
 
   return (
-    <div ref={wrap} className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0">
+    <div ref={wrap} className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto px-[var(--gutter)] pb-4 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0">
       {ugc.map((c) => (
         <figure key={c.src} className="relative w-[62vw] shrink-0 snap-start overflow-hidden rounded-3xl bg-sand sm:w-auto">
           <video
@@ -35,7 +35,7 @@ export function UgcClips() {
             loop
             playsInline
             preload="none"
-            className="aspect-[9/16] w-full object-cover"
+            className="aspect-[4/5] w-full object-cover"
             aria-label={c.caption}
           />
           <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 to-transparent p-4 pt-12 text-cream">
