@@ -86,8 +86,8 @@ function HeroAnimated() {
       // Starting state (matches the server-rendered first frame)
       gsap.set(q(".stage"), stage.s1);
       // A big sun, sitting low on the horizon
-      gsap.set(q(".sunpart"), { y: 160, scale: 2.1, opacity: 1, transformOrigin: "50% 50%" });
-      gsap.set(q("#halo"), { y: 160, opacity: 0.5, scale: 1.8, transformOrigin: "50% 50%" });
+      gsap.set(q(".sunpart"), { x: 0, y: 160, scale: 2.1, opacity: 1, transformOrigin: "50% 50%", smoothOrigin: false });
+      gsap.set(q("#halo"), { x: 0, y: 160, opacity: 0.5, scale: 1.8, transformOrigin: "50% 50%", smoothOrigin: false });
       gsap.set(q("#drop"), { x: 300, y: 175, scale: 0.3, opacity: 0, transformOrigin: "50% 50%" });
       gsap.set(q("#glass"), { x: 300, y: 330, scale: 1.3, opacity: 0, transformOrigin: "50% 50%" });
       gsap.set(q(".trail"), { x: 300, y: 225, opacity: 0 });

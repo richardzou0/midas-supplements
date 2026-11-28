@@ -97,6 +97,7 @@ The designer's mockups sit in `design/` as `*.dc.html` files (kept out of the li
 - Checkout, the quiz email form and the Teams form are demos. They show a confirmation on screen but don't send anything. The real build connects them to Shopify and an email tool.
 
 ## Recent Changes
+- 2026-11-27: Fixed the opening sun sitting almost entirely below the horizon on the live site (the live build placed it lower than the preview did).
 - 2026-11-27: Customer clip cards are shorter (4:5 instead of tall phone shape), and on phones the first card now lines up with the page edge.
 - 2026-11-27: Put the code on GitHub and deployed the site to Vercel. Moved the design brief and mockups into `design/` so they aren't on the live site.
 - 2026-11-27: QA pass. Fixed a crash on the homepage for visitors with "reduce motion" turned on. Centred the navigation links on the page.
